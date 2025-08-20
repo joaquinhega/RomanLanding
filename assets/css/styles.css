@@ -1,7 +1,5 @@
-/* Importar fuentes de Google Fonts */
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Roboto+Mono:wght@400;700&display=swap');
 
-/* Paleta de colores */
 :root {
     --bg-dark: #0A0A0A;
     --bg-dark-secondary: #121212;
@@ -24,9 +22,13 @@ body {
     background-color: var(--bg-dark);
     color: var(--text-light);
     overflow-x: hidden;
+    transition: overflow 0.4s;
 }
 
-/* Scrollbar personalizado */
+body.menu-open {
+    overflow: hidden;
+}
+
 body::-webkit-scrollbar {
     width: 8px;
 }
@@ -40,7 +42,6 @@ body::-webkit-scrollbar-thumb {
     border-radius: 4px;
 }
 
-/* Contenedor principal */
 .container {
     max-width: 1200px;
     margin: 0 auto;
@@ -72,7 +73,6 @@ h2.section-title::after {
     border-radius: 2px;
 }
 
-/* Header & Navigation */
 .main-header {
     background: var(--bg-dark-secondary);
     padding: 20px 40px;
@@ -83,7 +83,7 @@ h2.section-title::after {
     top: 0;
     left: 0;
     width: 100%;
-    z-index: 2000; /* Aumenta el z-index */
+    z-index: 2000;
     box-shadow: 0 4px 8px var(--shadow-color);
     transition: transform 0.3s ease-in-out;
 }
@@ -395,74 +395,62 @@ h2.section-title::after {
     transform: translateY(-3px);
 }
 
-/* ===========================
-   MEDIA QUERIES (Responsive)
-   =========================== */
+/* MEDIA QUERIES (Responsive) */
 
 @media (max-width: 768px) {
     body {
-        padding: 0 10px;
-        padding-top: 70px; /* Ajusta según el alto del header */
+        padding-top: 0;
         transition: overflow 0.4s;
     }
-    body.menu-open {
-        overflow: hidden;
-        padding-top: 0; /* El menú cubre todo, no hace falta espacio arriba */
-    }
-    
+
     .container {
         padding: 0;
     }
-    
+
     section {
         padding: 60px 0;
     }
 
-    /* Header */
     .main-header {
         padding: 15px 20px;
-        height: 70px;
         min-height: 70px;
-        z-index: 3002; 
+        z-index: 3002;
     }
 
-    .hamburger {
-        display: flex;
+    .menu-toggle {
+        display: flex; 
         flex-direction: column;
-        justify-content: space-around;
+        justify-content: space-between;
+        align-items: center;
         width: 32px;
         height: 28px;
         cursor: pointer;
-        z-index: 3001;
-        position: relative;
-        background: none;
-        border: none;
-
+        z-index: 4000;
+        background: rgba(0,0,0,0.7); 
+        border-radius: 8px;
+        margin-left: 10px;
     }
-    .hamburger .bar {
+    .menu-toggle .bar {
         width: 100%;
-        height: 4px; /* Incrementa el grosor de la barra */
-        background-color: var(--text-light); /* Cambia a una variable de color claro */
-        box-shadow: 0 2px 8px var(--shadow-color);
+        height: 4px;
+        background-color: #fff; 
         border-radius: 2px;
         transition: all 0.3s ease;
+        opacity: 1;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.25);
     }
-    .hamburger.active .bar {
-        background-color: var(--accent-red);
+    .menu-toggle.active .bar:nth-child(1) {
+        transform: translateY(12px) rotate(45deg);
+        background-color: #fff; 
     }
-    .hamburger.active .bar:nth-child(1) {
-        transform: translateY(10px) rotate(45deg);
-        background-color: var(--accent-red); 
-    }
-
-    .hamburger.active .bar:nth-child(2) {
+    .menu-toggle.active .bar:nth-child(2) {
         opacity: 0;
     }
-
-    .hamburger.active .bar:nth-child(3) {
-        transform: translateY(-10px) rotate(-45deg);
-        background-color: var(--accent-red); 
+    .menu-toggle.active .bar:nth-child(3) {
+        transform: translateY(-12px) rotate(-45deg);
+        background-color: #fff; 
     }
+
     .main-nav {
         position: fixed;
         top: 0;
@@ -470,7 +458,7 @@ h2.section-title::after {
         width: 100vw;
         height: 100vh;
         background: var(--bg-dark-secondary);
-        display: flex;
+        display: none;
         flex-direction: column;
         justify-content: center;
         align-items: center;
@@ -481,6 +469,7 @@ h2.section-title::after {
     }
 
     .main-nav.active {
+        display: flex;
         transform: translateY(0);
     }
 
@@ -491,9 +480,11 @@ h2.section-title::after {
         margin: 0;
         padding: 0;
     }
+    
     .main-nav ul li {
         margin: 0;
     }
+
     .main-nav ul li a {
         font-size: 2em;
         color: var(--text-light);
@@ -504,6 +495,7 @@ h2.section-title::after {
         width: 100vw;
         display: block;
     }
+
     .main-nav ul li a:hover {
         background: var(--accent-red);
         color: #fff;
@@ -512,11 +504,11 @@ h2.section-title::after {
     .logo h1 {
         font-size: 1.8em;
     }
+
     .logo span {
         font-size: 0.7em;
     }
 
-    /* Títulos y texto */
     .hero-content h2 {
         font-size: 2.5em;
     }
@@ -529,7 +521,6 @@ h2.section-title::after {
         font-size: 2em;
     }
 
-    /* Grillas de proyectos */
     .vertical-grid {
         grid-template-columns: 1fr;
         gap: 30px;
@@ -548,7 +539,6 @@ h2.section-title::after {
         height: 250px;
     }
 
-    /* Servicios */
     .servicios-grid {
         grid-template-columns: 1fr;
     }
