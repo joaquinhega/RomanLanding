@@ -1,9 +1,10 @@
 document.addEventListener('DOMContentLoaded', () => {
-
     // 1. Animación de entrada para la sección Hero
     const heroContent = document.querySelector('.hero-content');
-    heroContent.style.opacity = '1';
-    heroContent.style.transform = 'translateY(0)';
+    if (heroContent) {
+        heroContent.style.opacity = '1';
+        heroContent.style.transform = 'translateY(0)';
+    }
 
     // 2. Animación de desplazamiento para las secciones
     const observer = new IntersectionObserver((entries) => {
@@ -37,34 +38,37 @@ document.addEventListener('DOMContentLoaded', () => {
     document.head.appendChild(style);
 
     // 3. Funcionalidad del menú de hamburguesa
-    const hamburger = document.querySelector('.hamburger');
+    const menuToggle = document.querySelector('.menu-toggle');
     const navMenu = document.querySelector('.main-nav');
-    const navLinks = document.querySelectorAll('.nav-links li a');
+    const body = document.body;
 
-    hamburger.addEventListener('click', () => {
-        hamburger.classList.toggle('active');
-        navMenu.classList.toggle('active');
-        document.body.classList.toggle('menu-open');
-    });
-
-    navLinks.forEach(link => {
-        link.addEventListener('click', () => {
-            hamburger.classList.remove('active');
-            navMenu.classList.remove('active');
-            document.body.classList.remove('menu-open');
+    if (menuToggle && navMenu) {
+        menuToggle.addEventListener('click', () => {
+            menuToggle.classList.toggle('active');
+            navMenu.classList.toggle('active');
+            body.classList.toggle('menu-open');
         });
-    });
+
+        // Cierra el menú cuando se hace clic en un enlace
+        const navLinks = document.querySelectorAll('.main-nav ul li a');
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                menuToggle.classList.remove('active');
+                navMenu.classList.remove('active');
+                body.classList.remove('menu-open');
+            });
+        });
+    }
+
     // 4. Lógica de header al scrollear
     let lastScrollY = window.scrollY;
     const header = document.querySelector('.main-header');
 
     window.addEventListener('scroll', () => {
         if (lastScrollY < window.scrollY) {
-            // Scrolleando hacia abajo
             header.classList.add('scroll-down');
             header.classList.remove('scroll-up');
         } else {
-            // Scrolleando hacia arriba
             header.classList.add('scroll-up');
             header.classList.remove('scroll-down');
         }
